@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý sản phẩm</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f2f5;
+            color: #333;
+        }
+
+        header {
+            background: #1e3a5f;
+            color: white;
+            padding: 18px 32px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 32px auto;
+            padding: 0 16px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .card h2 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e3a5f;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .form-row input {
+            flex: 1;
+            min-width: 140px;
+            padding: 10px 14px;
+            border: 1px solid #d0d7de;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-row input:focus {
+            border-color: #1e3a5f;
+        }
+
+        .form-row input[placeholder="Thuộc tính (JSON)"] {
+            flex: 2;
+        }
+
+        button {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .btn-primary {
+            background: #1e3a5f;
+            color: white;
+        }
+
+        .btn-primary:hover { background: #16304f; }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            padding: 6px 14px;
+            font-size: 0.85rem;
+        }
+
+        .btn-danger:hover { background: #b02a37; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.93rem;
+        }
+
+        thead th {
+            background: #f6f8fa;
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 600;
+            color: #555;
+            border-bottom: 2px solid #e1e4e8;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #eee;
+            transition: background 0.15s;
+        }
+
+        tbody tr:hover { background: #f9f9f9; }
+
+        tbody td {
+            padding: 10px 14px;
+            vertical-align: middle;
+        }
+
+        .attrs {
+            font-size: 0.82rem;
+            color: #666;
+            background: #f0f2f5;
+            border-radius: 4px;
+            padding: 3px 7px;
+            font-family: monospace;
+        }
+
+        .empty {
+            text-align: center;
+            color: #aaa;
+            padding: 32px;
+            font-size: 0.95rem;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #333;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        #toast.show { opacity: 1; }
+        #toast.success { background: #28a745; }
+        #toast.error { background: #dc3545; }
+    </style>
+</head>
+<body>
+
+<header>Quản lý sản phẩm</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Thêm sản phẩm mới</h2>
+        <div class="form-row">
+            <input type="text" id="name" placeholder="Tên sản phẩm" />
+            <input type="number" id="price" placeholder="Giá" step="0.01" />
+            <input type="text" id="attrs" placeholder='Thuộc tính (JSON) - VD: {"cpu":"i7"}' />
+            <button class="btn-primary" onclick="addProduct()">Thêm</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Danh sách sản phẩm</h2>
+        <table id="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Tên</th>
+                    <th>Giá</th>
+                    <th>Thuộc tính</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="tbody">
+                <tr><td colspan="5" class="empty">Đang tải...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<div id="toast"></div>
+
+<script>
+    const API = '/api/products';
+
+    async function loadProducts() {
+        try {
+            const res = await fetch(API);
+            const data = await res.json();
+            const tbody = document.getElementById('tbody');
+
+            if (!data.length) {
+                tbody.innerHTML = '<tr><td colspan="5" class="empty">Chưa có sản phẩm nào</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = data.map(p => `
+                <tr>
+                    <td>${p.id}</td>
+                    <td>${p.name}</td>
+                    <td>${p.price?.toLocaleString('vi-VN')} ₫</td>
+                    <td><span class="attrs">${p.attributes && Object.keys(p.attributes).length ? JSON.stringify(p.attributes) : '—'}</span></td>
+                    <td><button class="btn-danger" onclick="deleteProduct(${p.id})">Xóa</button></td>
+                </tr>
+            `).join('');
+        } catch (e) {
+            document.getElementById('tbody').innerHTML =
+                '<tr><td colspan="5" class="empty">Không thể kết nối tới server</td></tr>';
+        }
+    }
+
+    async function addProduct() {
+        const name = document.getElementById('name').value.trim();
+        const price = parseFloat(document.getElementById('price').value);
+        const attrsRaw = document.getElementById('attrs').value.trim();
+
+        if (!name || isNaN(price)) {
+            showToast('Vui lòng nhập tên và giá sản phẩm', 'error');
+            return;
+        }
+
+        let attributes = {};
+        if (attrsRaw) {
+            try { attributes = JSON.parse(attrsRaw); }
+            catch { showToast('Thuộc tính JSON không hợp lệ', 'error'); return; }
+        }
+
+        try {
+            const res = await fetch(API, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, price, attributes })
+            });
+
+            if (res.ok) {
+                document.getElementById('name').value = '';
+                document.getElementById('price').value = '';
+                document.getElementById('attrs').value = '';
+                showToast('Thêm sản phẩm thành công!', 'success');
+                loadProducts();
+            } else {
+                showToast('Lỗi khi thêm sản phẩm', 'error');
+            }
+        } catch (e) {
+            showToast('Không thể kết nối tới server', 'error');
+        }
+    }
+
+    async function deleteProduct(id) {
+        if (!confirm(`Xóa sản phẩm ID ${id}?`)) return;
+
+        try {
+            const res = await fetch(`${API}/${id}`, { method: 'DELETE' });
+            if (res.ok) {
+                showToast('Đã xóa sản phẩm', 'success');
+                loadProducts();
+            }
+        } catch (e) {
+            showToast('Lỗi khi xóa', 'error');
+        }
+    }
+
+    function showToast(msg, type = '') {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.className = 'show ' + type;
+        setTimeout(() => t.className = '', 2500);
+    }
+
+    loadProducts();
+</script>
+
+</body>
+</html>

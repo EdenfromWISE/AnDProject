@@ -1,0 +1,558 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.4)
+
+2026-04-15T16:27:59.654+07:00  INFO 20120 --- [           main] c.a.AnDPrj.ProductServiceApplication     : Starting ProductServiceApplication v1.0-SNAPSHOT using Java 23.0.1 with PID 20120 (C:\Users\WS-EDEN\Coding Stuff\Java\AnDPrj\product-service\target\AnDPrj-1.0-SNAPSHOT.jar started by WS-EDEN in C:\Users\WS-EDEN\Coding Stuff\Java\AnDPrj\product-service)
+2026-04-15T16:27:59.658+07:00  INFO 20120 --- [           main] c.a.AnDPrj.ProductServiceApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-04-15T16:28:00.586+07:00  INFO 20120 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-04-15T16:28:00.643+07:00  INFO 20120 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 49 ms. Found 4 JPA repository interfaces.
+2026-04-15T16:28:01.615+07:00  INFO 20120 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8081 (http)
+2026-04-15T16:28:01.632+07:00  INFO 20120 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-15T16:28:01.632+07:00  INFO 20120 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-04-15T16:28:01.673+07:00  INFO 20120 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-15T16:28:01.674+07:00  INFO 20120 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1884 ms
+2026-04-15T16:28:01.786+07:00  INFO 20120 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-04-15T16:28:02.047+07:00  INFO 20120 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@67bd351e
+2026-04-15T16:28:02.049+07:00  INFO 20120 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-04-15T16:28:02.191+07:00  INFO 20120 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-04-15T16:28:02.264+07:00  INFO 20120 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-04-15T16:28:02.299+07:00  INFO 20120 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-04-15T16:28:02.537+07:00  WARN 20120 --- [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-04-15T16:28:02.826+07:00  INFO 20120 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-04-15T16:28:03.907+07:00  INFO 20120 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-15T16:28:03.910+07:00  INFO 20120 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-04-15T16:28:04.369+07:00  INFO 20120 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-04-15T16:28:05.125+07:00  WARN 20120 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-04-15T16:28:05.156+07:00  INFO 20120 --- [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-04-15T16:28:05.532+07:00  INFO 20120 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8081 (http) with context path ''
+2026-04-15T16:28:05.543+07:00  INFO 20120 --- [           main] c.a.AnDPrj.ProductServiceApplication     : Started ProductServiceApplication in 6.585 seconds (process running for 7.282)
+2026-04-15T16:28:57.781+07:00  INFO 20120 --- [nio-8081-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-15T16:28:57.781+07:00  INFO 20120 --- [nio-8081-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-15T16:28:57.782+07:00  INFO 20120 --- [nio-8081-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 left join tbl_category p1_0 on p1_0.id=c1_0.parent_id where p1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 left join tbl_category p1_0 on p1_0.id=c1_0.parent_id where p1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 left join tbl_category p1_0 on p1_0.id=c1_0.parent_id where p1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 left join tbl_category p1_0 on p1_0.id=c1_0.parent_id where p1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 left join tbl_category p1_0 on p1_0.id=c1_0.parent_id where p1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 left join tbl_category p1_0 on p1_0.id=c1_0.parent_id where p1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 left join tbl_category p1_0 on p1_0.id=c1_0.parent_id where p1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select f1_0.id,f1_0.comment,f1_0.created_at,f1_0.product_id,f1_0.rating,f1_0.username from feedbacks f1_0 where f1_0.product_id=?
+2026-04-15T16:33:34.362+07:00  INFO 20120 --- [nio-8081-exec-3] o.apache.tomcat.util.http.parser.Cookie  : A cookie header was received [g_state={"i_l":0,"i_ll":1775477744233,"i_e":{"enable_itp_optimization":0},"i_b":"XveCfGjgtLy0Hu15n+U2gUjbkqNbLkSaE72hRJBnhDI"}] that contained an invalid cookie. That cookie will be ignored.
+ Note: further occurrences of this error will be logged at DEBUG level.
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.parent_id is null
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.parent_id is null
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,c1_0.id,c1_0.name,c1_0.parent_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where p1_0.id=?
+Hibernate: select f1_0.id,f1_0.comment,f1_0.created_at,f1_0.product_id,f1_0.rating,f1_0.username from feedbacks f1_0 where f1_0.product_id=?
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0 where p1_0.id in (?,?)
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.parent_id is null
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.parent_id is null
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.parent_id is null
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.parent_id is null
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.parent_id is null
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.parent_id is null
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select p1_0.id,p1_0.attributes,c1_0.id,c1_0.name,c1_0.parent_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where p1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select f1_0.id,f1_0.comment,f1_0.created_at,f1_0.product_id,f1_0.rating,f1_0.username from feedbacks f1_0 where f1_0.product_id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,c1_0.id,c1_0.name,c1_0.parent_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where p1_0.id=?
+Hibernate: select f1_0.id,f1_0.comment,f1_0.created_at,f1_0.product_id,f1_0.rating,f1_0.username from feedbacks f1_0 where f1_0.product_id=?
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.parent_id is null
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.parent_id is null
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,c1_0.id,c1_0.name,c1_0.parent_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where p1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select f1_0.id,f1_0.comment,f1_0.created_at,f1_0.product_id,f1_0.rating,f1_0.username from feedbacks f1_0 where f1_0.product_id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,c1_0.id,c1_0.name,c1_0.parent_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where p1_0.id=?
+Hibernate: select f1_0.id,f1_0.comment,f1_0.created_at,f1_0.product_id,f1_0.rating,f1_0.username from feedbacks f1_0 where f1_0.product_id=?
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.parent_id is null
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.parent_id is null
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,c1_0.id,c1_0.name,c1_0.parent_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where p1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select f1_0.id,f1_0.comment,f1_0.created_at,f1_0.product_id,f1_0.rating,f1_0.username from feedbacks f1_0 where f1_0.product_id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,c1_0.id,c1_0.name,c1_0.parent_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where p1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select f1_0.id,f1_0.comment,f1_0.created_at,f1_0.product_id,f1_0.rating,f1_0.username from feedbacks f1_0 where f1_0.product_id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 left join tbl_category p1_0 on p1_0.id=c1_0.parent_id where p1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 left join tbl_category p1_0 on p1_0.id=c1_0.parent_id where p1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 left join tbl_category p1_0 on p1_0.id=c1_0.parent_id where p1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 left join tbl_category p1_0 on p1_0.id=c1_0.parent_id where p1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 left join tbl_category p1_0 on p1_0.id=c1_0.parent_id where p1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 left join tbl_category p1_0 on p1_0.id=c1_0.parent_id where p1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 left join tbl_category p1_0 on p1_0.id=c1_0.parent_id where p1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.parent_id is null
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.parent_id is null
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,c1_0.id,c1_0.name,c1_0.parent_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where p1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select f1_0.id,f1_0.comment,f1_0.created_at,f1_0.product_id,f1_0.rating,f1_0.username from feedbacks f1_0 where f1_0.product_id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,c1_0.id,c1_0.name,c1_0.parent_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where p1_0.id=?
+Hibernate: select f1_0.id,f1_0.comment,f1_0.created_at,f1_0.product_id,f1_0.rating,f1_0.username from feedbacks f1_0 where f1_0.product_id=?
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.parent_id is null
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.parent_id is null
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,c1_0.id,c1_0.name,c1_0.parent_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where p1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select f1_0.id,f1_0.comment,f1_0.created_at,f1_0.product_id,f1_0.rating,f1_0.username from feedbacks f1_0 where f1_0.product_id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,c1_0.id,c1_0.name,c1_0.parent_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where p1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select f1_0.id,f1_0.comment,f1_0.created_at,f1_0.product_id,f1_0.rating,f1_0.username from feedbacks f1_0 where f1_0.product_id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.parent_id is null
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.parent_id is null
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,c1_0.id,c1_0.name,c1_0.parent_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where p1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select f1_0.id,f1_0.comment,f1_0.created_at,f1_0.product_id,f1_0.rating,f1_0.username from feedbacks f1_0 where f1_0.product_id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,c1_0.id,c1_0.name,c1_0.parent_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where p1_0.id=?
+Hibernate: select f1_0.id,f1_0.comment,f1_0.created_at,f1_0.product_id,f1_0.rating,f1_0.username from feedbacks f1_0 where f1_0.product_id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.parent_id is null
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.parent_id is null
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,c1_0.id,c1_0.name,c1_0.parent_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where p1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select f1_0.id,f1_0.comment,f1_0.created_at,f1_0.product_id,f1_0.rating,f1_0.username from feedbacks f1_0 where f1_0.product_id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,c1_0.id,c1_0.name,c1_0.parent_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where p1_0.id=?
+Hibernate: select f1_0.id,f1_0.comment,f1_0.created_at,f1_0.product_id,f1_0.rating,f1_0.username from feedbacks f1_0 where f1_0.product_id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.parent_id is null
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.parent_id is null
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,c1_0.id,c1_0.name,c1_0.parent_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where p1_0.id=?
+Hibernate: select f1_0.id,f1_0.comment,f1_0.created_at,f1_0.product_id,f1_0.rating,f1_0.username from feedbacks f1_0 where f1_0.product_id=?
+Hibernate: select p1_0.id,p1_0.attributes,c1_0.id,c1_0.name,c1_0.parent_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where p1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select f1_0.id,f1_0.comment,f1_0.created_at,f1_0.product_id,f1_0.rating,f1_0.username from feedbacks f1_0 where f1_0.product_id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.parent_id is null
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.parent_id is null
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,c1_0.id,c1_0.name,c1_0.parent_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where p1_0.id=?
+Hibernate: delete from tbl_product where id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,c1_0.id,c1_0.name,c1_0.parent_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where p1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select f1_0.id,f1_0.comment,f1_0.created_at,f1_0.product_id,f1_0.rating,f1_0.username from feedbacks f1_0 where f1_0.product_id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,c1_0.id,c1_0.name,c1_0.parent_id,p1_0.name,p1_0.price from tbl_product p1_0 left join tbl_category c1_0 on c1_0.id=p1_0.category_id where p1_0.id=?
+Hibernate: select p1_0.id,p1_0.attributes,p1_0.category_id,p1_0.name,p1_0.price from tbl_product p1_0
+Hibernate: select f1_0.id,f1_0.comment,f1_0.created_at,f1_0.product_id,f1_0.rating,f1_0.username from feedbacks f1_0 where f1_0.product_id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select c1_0.id,c1_0.name,c1_0.parent_id from tbl_category c1_0 where c1_0.id=?
+Hibernate: select far1_0.id,far1_0.attribute_name,far1_0.feedback_id,far1_0.rating from feedback_attribute_ratings far1_0 where far1_0.feedback_id in (select f1_0.id from feedbacks f1_0 where f1_0.product_id=?)

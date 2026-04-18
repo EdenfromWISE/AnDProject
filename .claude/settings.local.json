@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn compile:*)",
+      "Bash(./mvnw compile:*)",
+      "Bash(cmd.exe /c \"cd /d \\\\\"C:\\\\Users\\\\WS-EDEN\\\\Coding Stuff\\\\Java\\\\AnDPrj\\\\\" && mvn compile 2>&1\")",
+      "Bash(java -version)",
+      "Read(//c/Program Files/Java//**)",
+      "Read(//c/Program Files/**)",
+      "Bash(jobs)",
+      "Read(//tmp/**)",
+      "Bash(netstat -ano)",
+      "Bash(powershell.exe -Command 'Get-NetTCPConnection -LocalPort 8080 -ErrorAction SilentlyContinue | Select-Object -Property LocalPort,OwningProcess | ForEach-Object { $p = Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue; [PSCustomObject]@{Port=$_.LocalPort; PID=$_.OwningProcess; Name=$p.Name} }')",
+      "Bash(taskkill //F //IM java.exe)",
+      "Bash(mkdir -p \"C:/Users/WS-EDEN/Coding Stuff/Java/AnDPrj/src/main/java/com/andprj/AnDPrj\")",
+      "Bash(cp \"C:/Users/WS-EDEN/Coding Stuff/Java/AnDPrj/src/main/java/ProductServiceApplication.java\" \"C:/Users/WS-EDEN/Coding Stuff/Java/AnDPrj/src/main/java/com/andprj/AnDPrj/ProductServiceApplication.java\")",
+      "Bash(rm \"C:/Users/WS-EDEN/Coding Stuff/Java/AnDPrj/src/main/java/ProductServiceApplication.java\")",
+      "Bash(curl -s http://localhost:8081/api/products)",
+      "Bash(mvn -version)",
+      "Bash(powershell *)",
+      "Bash(xargs grep *)",
+      "Bash(pg_isready -h localhost -p 5433)",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:8081/api/brands)",
+      "Bash(python -m json.tool)"
+    ]
+  }
+}

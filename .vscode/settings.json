@@ -1,0 +1,9 @@
+{
+  "[java]": {
+    "editor.formatOnSave": false,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "never"
+    }
+  },
+  "java.saveActions.organizeImports": false
+}

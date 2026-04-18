@@ -1,0 +1,10 @@
+entity\JsonAttributeConverter.class
+repository\ProductRepository.class
+controller\ProductController.class
+entity\JsonAttributeConverter$1.class
+decorator\ProductAttributeDecorator.class
+decorator\IProduct.class
+entity\Product.class
+service\ProductService.class
+com\andprj\AnDPrj\ProductServiceApplication.class
+facade\ProductManagementFacade.class

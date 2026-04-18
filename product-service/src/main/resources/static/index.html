@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý sản phẩm</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f2f5;
+            color: #333;
+        }
+
+        header {
+            background: #1e3a5f;
+            color: white;
+            padding: 18px 32px;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 32px auto;
+            padding: 0 16px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .card h2 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1e3a5f;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .form-row input {
+            flex: 1;
+            min-width: 130px;
+            padding: 10px 14px;
+            border: 1px solid #d0d7de;
+            border-radius: 6px;
+            font-size: 0.93rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-row input:focus { border-color: #1e3a5f; }
+
+        .form-row input[id="attrs"], .form-row input[id="editAttrs"] { flex: 2; }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.93rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .btn-primary { background: #1e3a5f; color: white; }
+        .btn-primary:hover { background: #16304f; }
+
+        .btn-success { background: #28a745; color: white; }
+        .btn-success:hover { background: #1e7e34; }
+
+        .btn-warning { background: #ffc107; color: #333; padding: 6px 12px; font-size: 0.82rem; }
+        .btn-warning:hover { background: #e0a800; }
+
+        .btn-danger { background: #dc3545; color: white; padding: 6px 12px; font-size: 0.82rem; }
+        .btn-danger:hover { background: #b02a37; }
+
+        .btn-secondary { background: #6c757d; color: white; }
+        .btn-secondary:hover { background: #545b62; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+        }
+
+        thead th {
+            background: #f6f8fa;
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 600;
+            color: #555;
+            border-bottom: 2px solid #e1e4e8;
+        }
+
+        tbody tr { border-bottom: 1px solid #eee; transition: background 0.15s; }
+        tbody tr:hover { background: #f9f9f9; }
+        tbody td { padding: 10px 14px; vertical-align: middle; }
+
+        .attrs {
+            font-size: 0.8rem;
+            color: #555;
+            background: #f0f2f5;
+            border-radius: 4px;
+            padding: 3px 7px;
+            font-family: monospace;
+        }
+
+        .empty { text-align: center; color: #aaa; padding: 32px; }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.show { display: flex; }
+
+        .modal {
+            background: white;
+            border-radius: 10px;
+            padding: 28px;
+            width: 480px;
+            max-width: 95vw;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+
+        .modal h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e3a5f;
+            margin-bottom: 18px;
+        }
+
+        .modal .form-row { flex-direction: column; }
+        .modal .form-row input { min-width: unset; width: 100%; }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 18px;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #333;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        #toast.show { opacity: 1; }
+        #toast.success { background: #28a745; }
+        #toast.error { background: #dc3545; }
+
+        .action-btns { display: flex; gap: 6px; }
+    </style>
+</head>
+<body>
+
+<header>Quản lý sản phẩm</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Thêm sản phẩm mới</h2>
+        <div class="form-row">
+            <input type="text" id="name" placeholder="Tên sản phẩm" />
+            <input type="number" id="price" placeholder="Giá" step="0.01" />
+            <input type="text" id="attrs" placeholder='Thuộc tính JSON - VD: {"cpu":"i7"}' />
+            <button class="btn-primary" onclick="addProduct()">Thêm</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Danh sách sản phẩm</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Tên</th>
+                    <th>Giá</th>
+                    <th>Thuộc tính</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="tbody">
+                <tr><td colspan="5" class="empty">Đang tải...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- Modal sửa -->
+<div class="modal-overlay" id="editModal">
+    <div class="modal">
+        <h3>Sửa sản phẩm</h3>
+        <div class="form-row">
+            <input type="hidden" id="editId" />
+            <input type="text" id="editName" placeholder="Tên sản phẩm" />
+            <input type="number" id="editPrice" placeholder="Giá" step="0.01" />
+            <input type="text" id="editAttrs" placeholder='Thuộc tính JSON - VD: {"cpu":"i7"}' />
+        </div>
+        <div class="modal-actions">
+            <button class="btn-secondary" onclick="closeModal()">Hủy</button>
+            <button class="btn-success" onclick="saveEdit()">Lưu</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+    const API = '/api/products';
+
+    async function loadProducts() {
+        try {
+            const res = await fetch(API);
+            const data = await res.json();
+            const tbody = document.getElementById('tbody');
+
+            if (!data.length) {
+                tbody.innerHTML = '<tr><td colspan="5" class="empty">Chưa có sản phẩm nào</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = data.map(p => `
+                <tr>
+                    <td>${p.id}</td>
+                    <td>${p.name}</td>
+                    <td>${p.price?.toLocaleString('vi-VN')} ₫</td>
+                    <td><span class="attrs">${p.attributes && Object.keys(p.attributes).length ? JSON.stringify(p.attributes) : '—'}</span></td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn-warning" onclick="openEdit(${p.id}, '${escStr(p.name)}', ${p.price}, '${escStr(JSON.stringify(p.attributes))}')">Sửa</button>
+                            <button class="btn-danger" onclick="deleteProduct(${p.id})">Xóa</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        } catch {
+            document.getElementById('tbody').innerHTML =
+                '<tr><td colspan="5" class="empty">Không thể kết nối tới server</td></tr>';
+        }
+    }
+
+    function escStr(s) {
+        return (s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    async function addProduct() {
+        const name = document.getElementById('name').value.trim();
+        const price = parseFloat(document.getElementById('price').value);
+        const attrsRaw = document.getElementById('attrs').value.trim();
+
+        if (!name || isNaN(price)) { showToast('Vui lòng nhập tên và giá', 'error'); return; }
+
+        let attributes = {};
+        if (attrsRaw) {
+            try { attributes = JSON.parse(attrsRaw); }
+            catch { showToast('Thuộc tính JSON không hợp lệ', 'error'); return; }
+        }
+
+        const res = await fetch(API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, price, attributes })
+        });
+
+        if (res.ok) {
+            document.getElementById('name').value = '';
+            document.getElementById('price').value = '';
+            document.getElementById('attrs').value = '';
+            showToast('Thêm thành công!', 'success');
+            loadProducts();
+        } else {
+            showToast('Lỗi khi thêm sản phẩm', 'error');
+        }
+    }
+
+    function openEdit(id, name, price, attrsJson) {
+        document.getElementById('editId').value = id;
+        document.getElementById('editName').value = name;
+        document.getElementById('editPrice').value = price;
+        document.getElementById('editAttrs').value = attrsJson;
+        document.getElementById('editModal').classList.add('show');
+    }
+
+    function closeModal() {
+        document.getElementById('editModal').classList.remove('show');
+    }
+
+    async function saveEdit() {
+        const id = document.getElementById('editId').value;
+        const name = document.getElementById('editName').value.trim();
+        const price = parseFloat(document.getElementById('editPrice').value);
+        const attrsRaw = document.getElementById('editAttrs').value.trim();
+
+        if (!name || isNaN(price)) { showToast('Vui lòng nhập đầy đủ thông tin', 'error'); return; }
+
+        let attributes = {};
+        if (attrsRaw) {
+            try { attributes = JSON.parse(attrsRaw); }
+            catch { showToast('Thuộc tính JSON không hợp lệ', 'error'); return; }
+        }
+
+        const res = await fetch(`${API}/${id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, price, attributes })
+        });
+
+        if (res.ok) {
+            closeModal();
+            showToast('Cập nhật thành công!', 'success');
+            loadProducts();
+        } else {
+            showToast('Lỗi khi cập nhật', 'error');
+        }
+    }
+
+    async function deleteProduct(id) {
+        if (!confirm(`Xóa sản phẩm ID ${id}?`)) return;
+        const res = await fetch(`${API}/${id}`, { method: 'DELETE' });
+        if (res.ok) { showToast('Đã xóa sản phẩm', 'success'); loadProducts(); }
+    }
+
+    function showToast(msg, type = '') {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.className = 'show ' + type;
+        setTimeout(() => t.className = '', 2500);
+    }
+
+    // Đóng modal khi click ra ngoài
+    document.getElementById('editModal').addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+    });
+
+    loadProducts();
+</script>
+
+</body>
+</html>
